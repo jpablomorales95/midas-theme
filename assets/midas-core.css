@@ -134,7 +134,29 @@
 }
 
 .midas-container {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--drift-space-2, 1.5rem);
+}
+
+/* Todas las secciones MIDAS son <span>/<section> genéricos por defecto;
+   sin esto, cualquier <span> anidado se renderiza inline y rompe el
+   layout (ancho, centrado y padding se ignoran en elementos inline). */
+.midas-marquee,
+.midas-stat-bar,
+.midas-numbered-list,
+.midas-guarantee,
+.midas-comparison,
+.midas-accordion,
+.midas-contact-cta,
+.midas-newsletter,
+.midas-link-list,
+.midas-card-grid,
+.midas-reviews {
+  display: block;
+  width: 100%;
+  overflow: hidden;
 }
