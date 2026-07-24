@@ -1,0 +1,140 @@
+/* ============================================
+   MIDAS — Sistema visual
+   Se carga después de drift-core.css y sobreescribe únicamente lo
+   necesario para lograr el "vibe" blanco/negro luxury (esquinas
+   rectas, franjas negras/blancas alternadas, tipografía editorial).
+   ============================================ */
+
+/* 1. Esquinas rectas en vez del look "pill" redondeado de Drift.
+      --drift-radius-full se deja intacto: sigue usándose para
+      elementos que sí deben ser círculos (bubble del carrito,
+      puntos de swatch, spinner). */
+:root {
+  --drift-radius-sm: 0px;
+  --drift-radius-md: 0px;
+  --drift-radius-lg: 0px;
+}
+
+/* 2. Override de esquema de color por sección.
+      Cada sección reutilizada de Drift solo tiene un modo global
+      (claro u oscuro). Para reproducir el ritmo alternado
+      blanco/negro de Balanzi, las secciones aceptan un setting
+      "color_mode" (inherit/light/dark) que añade una de estas
+      clases al elemento raíz. Los valores son un espejo exacto de
+      los bloques :root / [data-drift-mode="dark"] de drift-core.css. */
+.midas-scheme-light {
+  --drift-bg: #FAFAFA;
+  --drift-text: #1D1D1F;
+  --drift-text-muted: #86868B;
+  --drift-border: rgba(0, 0, 0, 0.08);
+  --drift-surface: rgba(255, 255, 255, 0.6);
+  --drift-overlay: rgba(0, 0, 0, 0.3);
+  --drift-btn-primary-bg: #1D1D1F;
+  --drift-btn-primary-text: #FFFFFF;
+  --drift-btn-outline-border: rgba(0, 0, 0, 0.2);
+  --drift-btn-outline-text: #1D1D1F;
+  --drift-btn-ghost-text: #86868B;
+  background-color: var(--drift-bg);
+  color: var(--drift-text);
+}
+
+.midas-scheme-dark {
+  --drift-bg: #0A0A0A;
+  --drift-text: #F5F5F7;
+  --drift-text-muted: #9A9A9E;
+  --drift-border: rgba(255, 255, 255, 0.1);
+  --drift-surface: rgba(28, 28, 30, 0.6);
+  --drift-overlay: rgba(0, 0, 0, 0.6);
+  --drift-btn-primary-bg: #FFFFFF;
+  --drift-btn-primary-text: #0A0A0A;
+  --drift-btn-outline-border: rgba(255, 255, 255, 0.25);
+  --drift-btn-outline-text: #F5F5F7;
+  --drift-btn-ghost-text: #9A9A9E;
+  background-color: var(--drift-bg);
+  color: var(--drift-text);
+}
+
+/* 3. Wordmark de texto (fallback cuando no hay logo subido) */
+.drift-header__logo-wordmark {
+  font-family: var(--midas-font-serif);
+  font-variant: small-caps;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  line-height: 1;
+  color: currentColor;
+  white-space: nowrap;
+  padding-left: 0.22em; /* compensar el tracking al centrar */
+}
+
+/* 4. Utilidades tipográficas/editoriales reutilizadas por las
+      secciones midas-*. */
+.midas-eyebrow {
+  display: block;
+  font-size: var(--drift-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--drift-tracking-caps, 0.08em);
+  text-transform: uppercase;
+  color: var(--drift-text-muted);
+  margin: 0 0 0.6em;
+}
+
+.midas-eyebrow-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.midas-heading {
+  font-family: var(--drift-font-heading);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--drift-text);
+}
+
+.midas-subheading {
+  font-family: var(--midas-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--drift-text-muted);
+}
+
+.midas-body {
+  font-family: var(--drift-font-body);
+  color: var(--drift-text);
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.midas-divider {
+  border: none;
+  border-top: 1px solid var(--drift-border);
+  margin: 0;
+}
+
+.midas-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: var(--drift-text-sm);
+  color: var(--drift-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* Botones: reutiliza .drift-btn / .drift-btn--primary / .drift-btn--outline
+   ya definidos en drift-core.css — heredan esquinas rectas gracias al
+   override de --drift-radius-sm de arriba, no hace falta duplicarlos. */
+
+.midas-section {
+  padding: var(--drift-space-5, 4rem) 0;
+}
+
+.midas-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--drift-space-2, 1.5rem);
+}

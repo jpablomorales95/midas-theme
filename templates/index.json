@@ -1,0 +1,276 @@
+{
+  "sections": {
+    "hero": {
+      "type": "drift-video-hero",
+      "settings": {
+        "color_mode": "dark",
+        "video_type": "shopify",
+        "behavior": "autoplay",
+        "show_content": true,
+        "heading": "Put it on.\nNever take it off.",
+        "subtext": "Gym. Shower. Sleep. Repeat.",
+        "button_label": "Shop the chain",
+        "button_link": "/collections/cuban-links"
+      }
+    },
+    "stats": {
+      "type": "midas-stat-bar",
+      "settings": {
+        "color_mode": "dark"
+      },
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "number": "12,000+",
+            "label": "Still wearing"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "number": "1,200+",
+            "label": "5-star reviews"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "number": "3.8 yrs",
+            "label": "Longest worn"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "marquee": {
+      "type": "midas-marquee",
+      "settings": {
+        "color_mode": "dark",
+        "marquee_speed": 40
+      },
+      "blocks": {
+        "m1": {
+          "type": "item",
+          "settings": {
+            "text": "Marcus T. · 2.4 yrs still on"
+          }
+        },
+        "m2": {
+          "type": "item",
+          "settings": {
+            "text": "Diego R. · 1.6 yrs still on"
+          }
+        },
+        "m3": {
+          "type": "item",
+          "settings": {
+            "text": "Andre K. · 3.1 yrs still on"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    "bestsellers": {
+      "type": "drift-feed",
+      "settings": {
+        "color_mode": "light",
+        "default_view": "grid",
+        "allow_toggle": false,
+        "image_ratio": "1-1",
+        "products_per_page": 4,
+        "show_title": true,
+        "show_price": true,
+        "hover_effect": "grow",
+        "indicator_type": "none",
+        "enable_quick_add": false,
+        "grid_columns_desktop": "4"
+      }
+    },
+    "gifting": {
+      "type": "midas-numbered-list",
+      "settings": {
+        "color_mode": "dark",
+        "eyebrow": "FOR HIM",
+        "heading": "The gift he won't take off.",
+        "subheading": "Pick the moment.",
+        "caption": "Every tier ships in the same signature box. Arrives gift-ready, no wrapping needed.",
+        "button_label": "Shop gifts for him",
+        "button_link": "/collections/gifts-for-him"
+      },
+      "blocks": {
+        "g1": {
+          "type": "item",
+          "settings": {
+            "title": "Anniversary",
+            "description": "Mark the year.",
+            "link": "/collections/gifts-for-him"
+          }
+        },
+        "g2": {
+          "type": "item",
+          "settings": {
+            "title": "Birthday",
+            "description": "Make the day land.",
+            "link": "/collections/gifts-for-him"
+          }
+        },
+        "g3": {
+          "type": "item",
+          "settings": {
+            "title": "Just Because",
+            "description": "He earned it.",
+            "link": "/collections/gifts-for-him"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3"
+      ]
+    },
+    "shop_by_collection": {
+      "type": "midas-card-grid",
+      "settings": {
+        "color_mode": "light",
+        "eyebrow": "SHOP BY COLLECTION",
+        "heading": "Wear it together.",
+        "subheading": "Two ways. Same piece.",
+        "columns": 2
+      },
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "badge": "+ Matching bracelet on us",
+            "title": "The Stacks",
+            "subtitle": "Two chains. Worn on purpose.",
+            "link": "/collections/stacks"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "The Sets",
+            "subtitle": "Three pieces, matched.",
+            "link": "/collections/sets"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    },
+    "ugc": {
+      "type": "drift-gallery",
+      "settings": {
+        "color_mode": "dark",
+        "heading": "12,000+ men. Still on.",
+        "layout": "grid",
+        "image_ratio": "1-1",
+        "columns_mobile": 2,
+        "columns_desktop": 2,
+        "gap": 8
+      },
+      "blocks": {
+        "u1": {
+          "type": "image",
+          "settings": {
+            "caption": "“Built like a tank. This is the standard.” — Marcus T."
+          }
+        },
+        "u2": {
+          "type": "image",
+          "settings": {
+            "caption": "Diego R. · Miami, FL · 2.5 yrs on"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2"
+      ]
+    },
+    "guarantee": {
+      "type": "midas-guarantee",
+      "settings": {
+        "color_mode": "light",
+        "eyebrow": "OUR GUARANTEE",
+        "heading": "Keep the piece.",
+        "subheading": "Get your money back.",
+        "body": "Wear it for a month or ten years. Not for you? We refund every dollar. You keep the piece. No return required.",
+        "link_label": "Our guarantee",
+        "link_url": "/pages/guarantee"
+      },
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "title": "No time limit",
+            "subtitle": "On returns"
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "title": "No return",
+            "subtitle": "Required"
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "title": "No fine print",
+            "subtitle": "Ever"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "newsletter": {
+      "type": "midas-newsletter",
+      "settings": {
+        "color_mode": "dark",
+        "heading": "Your email address",
+        "button_label": "Join",
+        "caption": "Behind the scenes, real customer stories, and the piece. Nothing else."
+      }
+    },
+    "contact": {
+      "type": "midas-contact-cta",
+      "settings": {
+        "color_mode": "dark",
+        "eyebrow": "TALK TO A PERSON",
+        "heading": "Chat with our team",
+        "link": "/pages/contact",
+        "body": "A question about your piece, a size, or anything on your mind? We usually reply within a day."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "stats",
+    "marquee",
+    "bestsellers",
+    "gifting",
+    "shop_by_collection",
+    "ugc",
+    "guarantee",
+    "newsletter",
+    "contact"
+  ]
+}

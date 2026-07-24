@@ -1,0 +1,100 @@
+{% comment %}
+  MIDAS — Franja de estadísticas (3 columnas separadas por línea vertical)
+{% endcomment %}
+
+<section id="MidasStatBar-{{ section.id }}" class="midas-stat-bar {% if section.settings.color_mode == 'dark' %}midas-scheme-dark{% elsif section.settings.color_mode == 'light' %}midas-scheme-light{% endif %}">
+  <span class="midas-container midas-stat-bar__row">
+    {%- for block in section.blocks -%}
+      <span class="midas-stat-bar__item" {{ block.shopify_attributes }}>
+        <span class="midas-stat-bar__number">{{ block.settings.number }}</span>
+        <span class="midas-stat-bar__label">{{ block.settings.label }}</span>
+      </span>
+    {%- endfor -%}
+  </span>
+</section>
+
+<style>
+  .midas-stat-bar {
+    padding: var(--drift-space-3) 0;
+  }
+
+  .midas-stat-bar__row {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .midas-stat-bar__item {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 var(--drift-space-2);
+    border-left: 1px solid var(--drift-border);
+  }
+
+  .midas-stat-bar__item:first-child {
+    border-left: none;
+  }
+
+  .midas-stat-bar__number {
+    font-family: var(--drift-font-heading);
+    font-size: var(--drift-text-lg);
+    font-weight: 700;
+    color: var(--drift-text);
+    line-height: 1.1;
+  }
+
+  .midas-stat-bar__label {
+    font-size: 0.62rem;
+    letter-spacing: var(--drift-tracking-caps);
+    text-transform: uppercase;
+    color: var(--drift-text-muted);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "MIDAS Stat Bar",
+  "tag": "section",
+  "class": "drift-section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Fondo",
+      "options": [
+        { "value": "inherit", "label": "Heredar del tema" },
+        { "value": "light", "label": "Forzar claro" },
+        { "value": "dark", "label": "Forzar oscuro" }
+      ],
+      "default": "dark"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Estadística",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Número", "default": "12,000+" },
+        { "type": "text", "id": "label", "label": "Etiqueta", "default": "Still wearing" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MIDAS Stat Bar",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "12,000+", "label": "Still wearing" } },
+        { "type": "stat", "settings": { "number": "1,200+", "label": "5-star reviews" } },
+        { "type": "stat", "settings": { "number": "3.8 yrs", "label": "Longest worn" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

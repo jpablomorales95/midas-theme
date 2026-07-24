@@ -1,0 +1,221 @@
+{% comment %}
+  MIDAS — Grid de tarjetas curadas (imagen + badge + título + subtítulo + link).
+  Uso: "Shop by collection" (2 columnas) o banner promocional ancho
+  (1 columna, tarjeta oscura) intercalado en la grid de colección.
+{% endcomment %}
+
+<section id="MidasCardGrid-{{ section.id }}" class="midas-card-grid {% if section.settings.color_mode == 'dark' %}midas-scheme-dark{% elsif section.settings.color_mode == 'light' %}midas-scheme-light{% endif %}">
+  <span class="midas-container">
+
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <span class="midas-eyebrow-row" style="margin-bottom: var(--drift-space-3);">
+        <span>
+          {%- if section.settings.eyebrow != blank -%}<span class="midas-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 class="midas-heading" style="font-size: var(--drift-text-2xl);">{{ section.settings.heading }}</h2>{%- endif -%}
+          {%- if section.settings.subheading != blank -%}<p class="midas-subheading" style="font-size: var(--drift-text-md); margin: 0.2em 0 0;">{{ section.settings.subheading }}</p>{%- endif -%}
+        </span>
+      </span>
+    {%- endif -%}
+
+    <span class="midas-card-grid__grid" style="--midas-card-columns: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: '#' }}" class="midas-card-grid__card {% if block.type == 'wide_card' %}midas-card-grid__card--wide midas-scheme-dark{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <span class="midas-card-grid__media">
+              <img
+                src="{{ block.settings.image | image_url: width: 1000 }}"
+                srcset="{{ block.settings.image | image_url: width: 500 }} 500w, {{ block.settings.image | image_url: width: 1000 }} 1000w"
+                sizes="(min-width: 750px) 50vw, 100vw"
+                alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+                loading="lazy"
+                class="midas-card-grid__img"
+              >
+              {%- if block.settings.badge != blank -%}
+                <span class="midas-card-grid__badge">{{ block.settings.badge }}</span>
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+          <span class="midas-card-grid__body">
+            <span class="midas-card-grid__title">{{ block.settings.title }}</span>
+            {%- if block.settings.price != blank -%}
+              <span class="midas-card-grid__price">{{ block.settings.price }}</span>
+            {%- endif -%}
+            {%- if block.settings.subtitle != blank -%}
+              <span class="midas-card-grid__subtitle">{{ block.settings.subtitle }}</span>
+            {%- endif -%}
+            {%- if block.type == 'wide_card' and block.settings.cta_label != blank -%}
+              <span class="drift-btn drift-btn--primary midas-card-grid__cta">{{ block.settings.cta_label }}</span>
+            {%- endif -%}
+          </span>
+        </a>
+      {%- endfor -%}
+    </span>
+
+  </span>
+</section>
+
+<style>
+  .midas-card-grid__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--midas-card-columns, 2), 1fr);
+    gap: var(--drift-space-2);
+  }
+
+  @media (max-width: 749px) {
+    .midas-card-grid__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .midas-card-grid__card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--drift-text);
+  }
+
+  .midas-card-grid__card--wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    background: var(--drift-bg);
+  }
+
+  .midas-card-grid__card--wide .midas-card-grid__media {
+    flex: 1 1 320px;
+  }
+
+  .midas-card-grid__card--wide .midas-card-grid__body {
+    flex: 1 1 260px;
+    justify-content: center;
+    padding: var(--drift-space-3);
+  }
+
+  .midas-card-grid__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--drift-surface);
+  }
+
+  .midas-card-grid__card--wide .midas-card-grid__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .midas-card-grid__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .midas-card-grid__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #0A0A0A;
+    color: #F5F5F7;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: var(--drift-tracking-caps);
+    text-transform: uppercase;
+    padding: 4px 8px;
+  }
+
+  .midas-card-grid__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--drift-space-2) 0;
+  }
+
+  .midas-card-grid__title {
+    font-family: var(--drift-font-heading);
+    font-weight: 600;
+    font-size: var(--drift-text-base);
+  }
+
+  .midas-card-grid__price {
+    font-size: var(--drift-text-sm);
+    color: var(--drift-text);
+  }
+
+  .midas-card-grid__subtitle {
+    font-size: var(--drift-text-sm);
+    color: var(--drift-text-muted);
+    font-style: italic;
+  }
+
+  .midas-card-grid__cta {
+    margin-top: var(--drift-space-2);
+    align-self: flex-start;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "MIDAS Card Grid",
+  "tag": "section",
+  "class": "drift-section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Fondo",
+      "options": [
+        { "value": "inherit", "label": "Heredar del tema" },
+        { "value": "light", "label": "Forzar claro" },
+        { "value": "dark", "label": "Forzar oscuro" }
+      ],
+      "default": "light"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SHOP BY COLLECTION" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Wear it together." },
+    { "type": "text", "id": "subheading", "label": "Subtítulo (itálica)", "default": "Two ways. Same piece." },
+    { "type": "range", "id": "columns", "label": "Columnas (desktop)", "min": 1, "max": 4, "step": 1, "default": 2 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Tarjeta",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "badge", "label": "Badge (opcional)" },
+        { "type": "text", "id": "title", "label": "Título", "default": "The Stacks" },
+        { "type": "text", "id": "price", "label": "Precio (opcional)" },
+        { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Two pieces. Worn on purpose." },
+        { "type": "url", "id": "link", "label": "Enlace" }
+      ]
+    },
+    {
+      "type": "wide_card",
+      "name": "Tarjeta ancha (promo)",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "badge", "label": "Badge (opcional)" },
+        { "type": "text", "id": "title", "label": "Título", "default": "The Collection." },
+        { "type": "text", "id": "price", "label": "Precio", "default": "From $299 · $199" },
+        { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Chain · Bracelet · Pendant" },
+        { "type": "text", "id": "cta_label", "label": "Texto del botón", "default": "Shop the collection" },
+        { "type": "url", "id": "link", "label": "Enlace" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MIDAS Card Grid",
+      "blocks": [
+        { "type": "card", "settings": { "title": "The Stacks", "subtitle": "Two pieces. Worn on purpose." } },
+        { "type": "card", "settings": { "title": "The Collection", "subtitle": "Three pieces, matched." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

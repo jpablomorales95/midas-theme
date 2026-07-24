@@ -1,0 +1,235 @@
+{% comment %}
+  MIDAS — Reseñas (bloques editables, sin dependencia de apps externas).
+  Calcula el promedio en base a los bloques de reseña añadidos.
+{% endcomment %}
+
+{%- liquid
+  assign review_count = section.blocks.size
+  assign rating_sum = 0
+  for block in section.blocks
+    assign rating_sum = rating_sum | plus: block.settings.rating
+  endfor
+  if review_count > 0
+    assign rating_avg = rating_sum | times: 1.0 | divided_by: review_count | round: 2
+  else
+    assign rating_avg = 0
+  endif
+  assign visible_limit = section.settings.visible_count
+-%}
+
+<section id="MidasReviews-{{ section.id }}" class="midas-reviews {% if section.settings.color_mode == 'dark' %}midas-scheme-dark{% elsif section.settings.color_mode == 'light' %}midas-scheme-light{% endif %}">
+  <span class="midas-container">
+
+    <span class="midas-eyebrow">{{ section.settings.eyebrow }}</span>
+    <span class="midas-reviews__avg">{{ rating_avg }} / 5</span>
+    <span class="midas-reviews__stars" aria-hidden="true">
+      {%- for i in (1..5) -%}
+        <span class="midas-reviews__star {% if i <= rating_avg %}is-filled{% endif %}">&#9733;</span>
+      {%- endfor -%}
+    </span>
+    <span class="midas-reviews__count">{{ review_count }} {{ section.settings.reviews_label }}</span>
+
+    {%- if section.blocks.size > 0 -%}
+      <span class="midas-reviews__list">
+        {%- for block in section.blocks -%}
+          <span
+            class="midas-reviews__card{% if forloop.index > visible_limit %} midas-reviews__card--hidden{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="midas-reviews__card-top">
+              <span class="midas-reviews__card-stars" aria-hidden="true">
+                {%- for i in (1..5) -%}
+                  <span class="midas-reviews__star {% if i <= block.settings.rating %}is-filled{% endif %}">&#9733;</span>
+                {%- endfor -%}
+              </span>
+              {%- if block.settings.tag != blank -%}
+                <span class="midas-reviews__tag">{{ block.settings.tag }}</span>
+              {%- endif -%}
+            </span>
+            <p class="midas-reviews__quote">&ldquo;{{ block.settings.quote }}&rdquo;</p>
+            <span class="midas-reviews__author">
+              <strong>{{ block.settings.name }}</strong>
+              {%- if block.settings.verified -%}<span class="midas-reviews__verified">&check; {{ 'reviews.verified' | t }}</span>{%- endif -%}
+            </span>
+            {%- if block.settings.location != blank -%}
+              <span class="midas-reviews__meta">{{ block.settings.location }}</span>
+            {%- endif -%}
+          </span>
+        {%- endfor -%}
+      </span>
+
+      {%- if section.blocks.size > visible_limit -%}
+        <button type="button" class="drift-btn drift-btn--outline midas-reviews__show-more" data-midas-reviews-toggle>
+          {{ 'reviews.show_more' | t }}
+        </button>
+      {%- endif -%}
+    {%- endif -%}
+
+  </span>
+</section>
+
+<style>
+  .midas-reviews__avg {
+    display: block;
+    font-family: var(--drift-font-heading);
+    font-size: var(--drift-text-2xl);
+    font-weight: 700;
+    margin-top: 0.2em;
+  }
+
+  .midas-reviews__stars {
+    display: block;
+    margin-top: 4px;
+    font-size: var(--drift-text-sm);
+  }
+
+  .midas-reviews__star {
+    color: var(--drift-border);
+  }
+
+  .midas-reviews__star.is-filled {
+    color: var(--drift-text);
+  }
+
+  .midas-reviews__count {
+    display: block;
+    font-size: var(--drift-text-sm);
+    color: var(--drift-text-muted);
+    margin-top: 4px;
+  }
+
+  .midas-reviews__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--drift-space-2);
+    margin-top: var(--drift-space-4);
+  }
+
+  .midas-reviews__card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--drift-space-2);
+    border: 1px solid var(--drift-border);
+  }
+
+  .midas-reviews__card--hidden {
+    display: none;
+  }
+
+  .midas-reviews__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--drift-space-2);
+  }
+
+  .midas-reviews__card-stars {
+    font-size: var(--drift-text-sm);
+  }
+
+  .midas-reviews__tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: var(--drift-tracking-caps);
+    text-transform: uppercase;
+    background: var(--drift-btn-primary-bg);
+    color: var(--drift-btn-primary-text);
+    padding: 3px 8px;
+  }
+
+  .midas-reviews__quote {
+    font-size: var(--drift-text-sm);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .midas-reviews__author {
+    font-size: var(--drift-text-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .midas-reviews__verified {
+    font-size: var(--drift-text-xs);
+    color: var(--drift-text-muted);
+  }
+
+  .midas-reviews__meta {
+    font-size: var(--drift-text-xs);
+    color: var(--drift-text-muted);
+  }
+
+  .midas-reviews__show-more {
+    width: 100%;
+    margin-top: var(--drift-space-2);
+  }
+</style>
+
+<script>
+  (function () {
+    var section = document.getElementById('MidasReviews-{{ section.id }}');
+    if (!section) return;
+    var toggle = section.querySelector('[data-midas-reviews-toggle]');
+    if (!toggle) return;
+    toggle.addEventListener('click', function () {
+      section.querySelectorAll('.midas-reviews__card--hidden').forEach(function (card) {
+        card.classList.remove('midas-reviews__card--hidden');
+      });
+      toggle.remove();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "MIDAS Reviews",
+  "tag": "section",
+  "class": "drift-section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Fondo",
+      "options": [
+        { "value": "inherit", "label": "Heredar del tema" },
+        { "value": "light", "label": "Forzar claro" },
+        { "value": "dark", "label": "Forzar oscuro" }
+      ],
+      "default": "light"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "WHAT THEY SAY" },
+    { "type": "text", "id": "reviews_label", "label": "Etiqueta de conteo", "default": "reviews" },
+    { "type": "range", "id": "visible_count", "label": "Reseñas visibles antes de \"Show more\"", "min": 2, "max": 10, "step": 1, "default": 3 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Reseña",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "tag", "label": "Etiqueta destacada", "default": "ALWAYS ON" },
+        { "type": "textarea", "id": "quote", "label": "Reseña", "default": "I love this jewelry. Totally worth it, I never take it off." },
+        { "type": "text", "id": "name", "label": "Nombre", "default": "Charlie W." },
+        { "type": "text", "id": "location", "label": "Ubicación / producto", "default": "Kennesaw, GA · Cuban Chain 12mm" },
+        { "type": "checkbox", "id": "verified", "label": "Verificado", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MIDAS Reviews",
+      "blocks": [
+        { "type": "review", "settings": { "rating": 5, "tag": "ALWAYS ON", "quote": "I love this jewelry. Totally worth it, I never take it off. I receive compliments all the time.", "name": "Charlie W.", "location": "Kennesaw, GA · Cuban Chain 12mm" } },
+        { "type": "review", "settings": { "rating": 5, "tag": "ON 2 YRS", "quote": "I love the weight and the quality is unmatched. I would definitely recommend these.", "name": "Eric J.", "location": "Cuban Chain Gold 12mm" } },
+        { "type": "review", "settings": { "rating": 4, "tag": "HEAVY & SOLID", "quote": "Nice heavy chain, the clasp will not come off or tarnish.", "name": "Kristopher P.", "location": "London, Canada · Cuban Chain Gold 12mm" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,113 @@
+{
+  "current": {
+    "drift_default_mode": "light",
+    "drift_bg_enabled": false,
+    "drift_bg_video": "",
+    "drift_bg_blur": 10,
+    "drift_bg_invert": true,
+    "drift_bg_overlay_opacity": 10,
+    "favicon": "",
+    "social_facebook_link": "",
+    "social_instagram_link": "",
+    "social_youtube_link": "",
+    "social_tiktok_link": "",
+    "social_twitter_link": "",
+    "social_snapchat_link": "",
+    "social_pinterest_link": "",
+    "social_tumblr_link": "",
+    "social_vimeo_link": "",
+    "predictive_search_enabled": true,
+    "predictive_search_show_vendor": true,
+    "predictive_search_show_price": true,
+    "currency_code_enabled": true,
+    "cart_show_dynamic_buttons": true,
+    "cart_free_shipping_enabled": true,
+    "cart_free_shipping_threshold": 300,
+    "cart_upsell_enabled": true,
+    "cart_upsell_heading": "También te puede gustar",
+    "cart_upsell_expanded_desktop": true,
+    "cart_upsell_limit": 8,
+    "cart_upsell_expanded_mobile": false,
+    "glow_feed": true,
+    "glow_grid": true,
+    "glow_pdp": true,
+    "glow_y_offset": 0,
+    "glow_intensity": 1,
+    "cart_type": "drawer",
+    "show_vendor": false,
+    "show_cart_note": false,
+    "cart_drawer_collection": "",
+    "content_for_index": [],
+    "blocks": {},
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FFFFFF",
+          "background_gradient": "",
+          "text": "#121212",
+          "button": "#121212",
+          "button_label": "#FFFFFF",
+          "secondary_button_label": "#121212",
+          "shadow": "#121212"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#0A0A0A",
+          "background_gradient": "",
+          "text": "#F5F5F7",
+          "button": "#FFFFFF",
+          "button_label": "#0A0A0A",
+          "secondary_button_label": "#F5F5F7",
+          "shadow": "#000000"
+        }
+      }
+    }
+  },
+  "presets": {
+    "MIDAS": {
+      "drift_default_mode": "light",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#121212",
+            "button": "#121212",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#121212",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#0A0A0A",
+            "background_gradient": "",
+            "text": "#F5F5F7",
+            "button": "#FFFFFF",
+            "button_label": "#0A0A0A",
+            "secondary_button_label": "#F5F5F7",
+            "shadow": "#000000"
+          }
+        }
+      },
+      "social_facebook_link": "",
+      "social_instagram_link": "",
+      "social_youtube_link": "",
+      "social_tiktok_link": "",
+      "social_twitter_link": "",
+      "social_snapchat_link": "",
+      "social_pinterest_link": "",
+      "social_tumblr_link": "",
+      "social_vimeo_link": "",
+      "predictive_search_enabled": true,
+      "predictive_search_show_vendor": false,
+      "predictive_search_show_price": true,
+      "currency_code_enabled": true,
+      "cart_type": "drawer",
+      "show_vendor": false,
+      "show_cart_note": false,
+      "cart_drawer_collection": ""
+    }
+  }
+}

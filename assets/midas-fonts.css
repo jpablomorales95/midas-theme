@@ -1,0 +1,47 @@
+/* ============================================
+   MIDAS — Typography
+   ============================================
+   Brief tipográfico solicitado: "Grotesk Medium" para texto general
+   y "Europa Grotesk SH" como tipografía fuerte/de marca (titulares).
+
+   Europa Grotesk SH es una fuente comercial con licencia (Sudtipos /
+   Latinotype) — no se puede descargar ni embeber sin la licencia del
+   cliente. Este archivo deja el sistema listo para conectarla:
+
+   1. Compra/descarga los archivos .woff2 de Europa Grotesk SH.
+   2. Súbelos a /assets (ej. europa-grotesk-sh-medium.woff2).
+   3. Descomenta los bloques @font-face de abajo y ajusta las rutas
+      con {{ 'archivo.woff2' | asset_url }} si migras esto a un
+      snippet .liquid, o referencia el asset_url real de Shopify.
+   4. El resto del tema ya usa las variables --drift-font-custom /
+      --drift-font-heading-custom, así que no hay que tocar nada más.
+
+   Mientras tanto, se usa Inter (grotesk humanista libre, sin
+   licencia) como reemplazo visual más cercano disponible.
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+/*
+@font-face {
+  font-family: 'Europa Grotesk SH';
+  src: url('europa-grotesk-sh-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Europa Grotesk SH';
+  src: url('europa-grotesk-sh-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+:root {
+  /* Reemplaza 'Inter' por 'Europa Grotesk SH' aquí cuando la fuente esté instalada */
+  --drift-font-custom: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --drift-font-heading-custom: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --midas-font-serif: Georgia, 'Times New Roman', Times, serif;
+}

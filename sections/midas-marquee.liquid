@@ -1,0 +1,121 @@
+{% comment %}
+  MIDAS — Marquee ticker (prueba social en movimiento)
+  Reutiliza la animación @keyframes drift-marquee ya definida en
+  drift-core.css (usada por drift-logo-list.liquid).
+{% endcomment %}
+
+{%- style -%}
+  #MidasMarquee-{{ section.id }} {
+    --marquee-speed: {{ section.settings.marquee_speed }}s;
+  }
+{%- endstyle -%}
+
+<section id="MidasMarquee-{{ section.id }}" class="midas-marquee {% if section.settings.color_mode == 'dark' %}midas-scheme-dark{% elsif section.settings.color_mode == 'light' %}midas-scheme-light{% endif %}">
+  <span class="midas-marquee__track-wrap">
+    <span class="midas-marquee__track">
+      {%- for copy in (1..4) -%}
+        {%- for block in section.blocks -%}
+          <span class="midas-marquee__item" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %} {% if copy > 1 %}aria-hidden="true"{% endif %}>
+            {{ block.settings.text }}
+          </span>
+          {%- unless forloop.last -%}<span class="midas-marquee__dot" aria-hidden="true">&middot;</span>{%- endunless -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </span>
+  </span>
+</section>
+
+<style>
+  .midas-marquee {
+    padding: var(--drift-space-3) 0;
+    overflow: hidden;
+    border-top: 1px solid var(--drift-border);
+    border-bottom: 1px solid var(--drift-border);
+  }
+
+  .midas-marquee__track-wrap {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .midas-marquee__track {
+    display: flex;
+    align-items: center;
+    gap: var(--drift-space-2);
+    width: max-content;
+    animation: drift-marquee var(--marquee-speed, 40s) linear infinite;
+  }
+
+  .midas-marquee__item {
+    font-size: var(--drift-text-xs);
+    letter-spacing: var(--drift-tracking-caps);
+    text-transform: uppercase;
+    color: var(--drift-text-muted);
+    white-space: nowrap;
+  }
+
+  .midas-marquee__dot {
+    color: var(--drift-text-muted);
+    opacity: 0.5;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "MIDAS Marquee",
+  "tag": "section",
+  "class": "drift-section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Fondo",
+      "options": [
+        { "value": "inherit", "label": "Heredar del tema" },
+        { "value": "light", "label": "Forzar claro" },
+        { "value": "dark", "label": "Forzar oscuro" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "Velocidad (segundos por ciclo)",
+      "min": 15,
+      "max": 90,
+      "step": 5,
+      "default": 40,
+      "unit": "s"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Texto",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "James L. · 3.2 yrs still on"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MIDAS Marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "James L. · 3.2 yrs still on" } },
+        { "type": "item", "settings": { "text": "David R. · 2.1 yrs still on" } },
+        { "type": "item", "settings": { "text": "Michael B. · 1.8 yrs still on" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

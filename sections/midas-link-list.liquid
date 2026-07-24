@@ -1,0 +1,121 @@
+{% comment %}
+  MIDAS — Intro corta + lista de enlaces de guía (ej. "Buying guide" + Wear & care / Size guide)
+{% endcomment %}
+
+<section id="MidasLinkList-{{ section.id }}" class="midas-link-list {% if section.settings.color_mode == 'dark' %}midas-scheme-dark{% elsif section.settings.color_mode == 'light' %}midas-scheme-light{% endif %}">
+  <span class="midas-container">
+
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <span class="midas-link-list__intro">
+        {%- if section.settings.eyebrow != blank -%}<span class="midas-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<p class="midas-heading" style="font-size: var(--drift-text-md); font-weight: 500;">{{ section.settings.heading }}</p>{%- endif -%}
+      </span>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <span class="midas-link-list__rows">
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.link | default: '#' }}" class="midas-link-list__row" {{ block.shopify_attributes }}>
+            <span class="midas-link-list__row-copy">
+              <span class="midas-eyebrow" style="margin-bottom: 2px;">{{ block.settings.label }}</span>
+              <span class="midas-link-list__row-title">{{ block.settings.title }}</span>
+              <span class="midas-link-list__row-desc">{{ block.settings.description }}</span>
+            </span>
+            <span class="midas-link-list__row-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endfor -%}
+      </span>
+    {%- endif -%}
+
+  </span>
+</section>
+
+<style>
+  .midas-link-list__intro {
+    padding-bottom: var(--drift-space-3);
+  }
+
+  .midas-link-list__rows {
+    border-top: 1px solid var(--drift-border);
+  }
+
+  .midas-link-list__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--drift-space-2);
+    padding: var(--drift-space-2) 0;
+    border-bottom: 1px solid var(--drift-border);
+    text-decoration: none;
+    color: var(--drift-text);
+  }
+
+  .midas-link-list__row-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .midas-link-list__row-title {
+    font-family: var(--drift-font-heading);
+    font-weight: 600;
+    font-size: var(--drift-text-base);
+  }
+
+  .midas-link-list__row-desc {
+    font-size: var(--drift-text-sm);
+    color: var(--drift-text-muted);
+  }
+
+  .midas-link-list__row-arrow {
+    color: var(--drift-text-muted);
+    flex-shrink: 0;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "MIDAS Link List",
+  "tag": "section",
+  "class": "drift-section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Fondo",
+      "options": [
+        { "value": "inherit", "label": "Heredar del tema" },
+        { "value": "light", "label": "Forzar claro" },
+        { "value": "dark", "label": "Forzar oscuro" }
+      ],
+      "default": "light"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "BUYING GUIDE" },
+    { "type": "text", "id": "heading", "label": "Línea principal", "default": "When in doubt, start with the Classic." }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Enlace",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Eyebrow", "default": "WEAR & CARE" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Can you wear it in the shower?" },
+        { "type": "text", "id": "description", "label": "Descripción", "default": "Most men never take it off. Here's what that looks like." },
+        { "type": "url", "id": "link", "label": "Enlace" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MIDAS Link List",
+      "blocks": [
+        { "type": "link", "settings": { "label": "WEAR & CARE", "title": "Can you wear it in the shower?", "description": "Most men never take it off. Here's what that looks like." } },
+        { "type": "link", "settings": { "label": "SIZE GUIDE", "title": "8mm vs 12mm — which width?", "description": "Length, width, bracelet sizing. Everything in one guide." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
