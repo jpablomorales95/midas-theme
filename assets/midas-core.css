@@ -1,0 +1,213 @@
+/* ============================================
+   MIDAS — Sistema visual
+   Se carga después de drift-core.css y sobreescribe únicamente lo
+   necesario para lograr el "vibe" blanco/negro luxury (esquinas
+   rectas, franjas negras/blancas alternadas, tipografía editorial).
+   ============================================ */
+
+/* 0. PDP: Drift diseña la ficha de producto como una "app card" de
+      viewport completo (position: fixed; inset: 0) — la galería y el
+      panel de precio/variantes/ATC quedan pegados a la pantalla para
+      siempre, sin importar el scroll. Eso funciona si el PDP es la
+      página entera, pero MIDAS agrega secciones largas después
+      (comparativa, accordion, stats, reseñas...) que necesitan vivir
+      en el flujo normal del documento. Se convierte el hero de
+      producto en una sección de 100dvh normal: mismo aspecto visual,
+      pero ahora con altura real, así el contenido de abajo no queda
+      tapado por la galería/panel flotantes.
+      Los paneles flotantes (back, thumbs, panel de compra) pasan de
+      position:fixed (relativo al viewport) a position:absolute
+      (relativo a .drift-pdp, que ahora sí tiene tamaño y posición
+      propios) — visualmente quedan igual dentro del hero, pero
+      desaparecen del scroll junto con él en vez de perseguir al
+      usuario por el resto de la página. */
+.drift-pdp {
+  position: relative !important;
+  height: 100dvh !important;
+  inset: auto !important;
+  z-index: auto !important;
+}
+
+.drift-pdp__back,
+.drift-pdp__thumbs,
+.drift-pdp__panel {
+  position: absolute !important;
+}
+
+/* Mismo problema en la página de colección: .drift-collection también
+   es un "app card" de viewport completo (position: fixed; inset: 0),
+   y su vista de grid (.drift-collection__grid-wrap, compartida con el
+   feed de productos del home) se posiciona absolute/inset:0 esperando
+   ese contenedor fijo. Se convierten ambos en bloques normales de
+   flujo — así la grid de productos ocupa su alto real y las secciones
+   de MIDAS que van después (banner promo, guía de compra, contacto)
+   aparecen debajo en vez de quedar tapadas. */
+.drift-collection {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  z-index: auto !important;
+}
+
+.drift-collection__grid-wrap {
+  position: static !important;
+  inset: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* 1. Esquinas rectas en vez del look "pill" redondeado de Drift.
+      --drift-radius-full se deja intacto: sigue usándose para
+      elementos que sí deben ser círculos (bubble del carrito,
+      puntos de swatch, spinner). */
+:root {
+  --drift-radius-sm: 0px;
+  --drift-radius-md: 0px;
+  --drift-radius-lg: 0px;
+}
+
+/* 2. Override de esquema de color por sección.
+      Cada sección reutilizada de Drift solo tiene un modo global
+      (claro u oscuro). Para reproducir el ritmo alternado
+      blanco/negro de Balanzi, las secciones aceptan un setting
+      "color_mode" (inherit/light/dark) que añade una de estas
+      clases al elemento raíz. Los valores son un espejo exacto de
+      los bloques :root / [data-drift-mode="dark"] de drift-core.css. */
+.midas-scheme-light {
+  --drift-bg: #FAFAFA;
+  --drift-text: #1D1D1F;
+  --drift-text-muted: #86868B;
+  --drift-border: rgba(0, 0, 0, 0.08);
+  --drift-surface: rgba(255, 255, 255, 0.6);
+  --drift-overlay: rgba(0, 0, 0, 0.3);
+  --drift-btn-primary-bg: #1D1D1F;
+  --drift-btn-primary-text: #FFFFFF;
+  --drift-btn-outline-border: rgba(0, 0, 0, 0.2);
+  --drift-btn-outline-text: #1D1D1F;
+  --drift-btn-ghost-text: #86868B;
+  background-color: var(--drift-bg);
+  color: var(--drift-text);
+}
+
+.midas-scheme-dark {
+  --drift-bg: #0A0A0A;
+  --drift-text: #F5F5F7;
+  --drift-text-muted: #9A9A9E;
+  --drift-border: rgba(255, 255, 255, 0.1);
+  --drift-surface: rgba(28, 28, 30, 0.6);
+  --drift-overlay: rgba(0, 0, 0, 0.6);
+  --drift-btn-primary-bg: #FFFFFF;
+  --drift-btn-primary-text: #0A0A0A;
+  --drift-btn-outline-border: rgba(255, 255, 255, 0.25);
+  --drift-btn-outline-text: #F5F5F7;
+  --drift-btn-ghost-text: #9A9A9E;
+  background-color: var(--drift-bg);
+  color: var(--drift-text);
+}
+
+/* 3. Wordmark de texto (fallback cuando no hay logo subido) */
+.drift-header__logo-wordmark {
+  font-family: var(--midas-font-serif);
+  font-variant: small-caps;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  line-height: 1;
+  color: currentColor;
+  white-space: nowrap;
+  padding-left: 0.22em; /* compensar el tracking al centrar */
+}
+
+/* 4. Utilidades tipográficas/editoriales reutilizadas por las
+      secciones midas-*. */
+.midas-eyebrow {
+  display: block;
+  font-size: var(--drift-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--drift-tracking-caps, 0.08em);
+  text-transform: uppercase;
+  color: var(--drift-text-muted);
+  margin: 0 0 0.6em;
+}
+
+.midas-eyebrow-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.midas-heading {
+  font-family: var(--drift-font-heading);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--drift-text);
+}
+
+.midas-subheading {
+  font-family: var(--midas-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--drift-text-muted);
+}
+
+.midas-body {
+  font-family: var(--drift-font-body);
+  color: var(--drift-text);
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.midas-divider {
+  border: none;
+  border-top: 1px solid var(--drift-border);
+  margin: 0;
+}
+
+.midas-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: var(--drift-text-sm);
+  color: var(--drift-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* Botones: reutiliza .drift-btn / .drift-btn--primary / .drift-btn--outline
+   ya definidos en drift-core.css — heredan esquinas rectas gracias al
+   override de --drift-radius-sm de arriba, no hace falta duplicarlos. */
+
+.midas-section {
+  padding: var(--drift-space-5, 4rem) 0;
+}
+
+.midas-container {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--drift-space-2, 1.5rem);
+}
+
+/* Todas las secciones MIDAS son <span>/<section> genéricos por defecto;
+   sin esto, cualquier <span> anidado se renderiza inline y rompe el
+   layout (ancho, centrado y padding se ignoran en elementos inline). */
+.midas-marquee,
+.midas-stat-bar,
+.midas-numbered-list,
+.midas-guarantee,
+.midas-comparison,
+.midas-accordion,
+.midas-contact-cta,
+.midas-newsletter,
+.midas-link-list,
+.midas-card-grid,
+.midas-reviews {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}

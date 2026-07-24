@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "hero": {
+      "type": "drift-video-hero",
+      "settings": {
+        "color_mode": "dark",
+        "video_type": "shopify",
+        "behavior": "autoplay",
+        "show_content": true,
+        "heading": "Put it on once.\nNever look back.",
+        "subtext": "Built for everyday — shower, gym, and everything after.",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "main": {
+      "type": "drift-collection",
+      "settings": {
+        "default_view": "grid",
+        "allow_toggle": true,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "image_ratio": "1-1",
+        "products_per_page": 20,
+        "show_title": true,
+        "show_price": true,
+        "hover_effect": "grow",
+        "indicator_type": "none",
+        "enable_quick_add": false,
+        "grid_columns_desktop": "4"
+      }
+    },
+    "promo": {
+      "type": "midas-card-grid",
+      "settings": {
+        "color_mode": "light",
+        "columns": 1
+      },
+      "blocks": {
+        "p1": {
+          "type": "wide_card",
+          "settings": {
+            "title": "The Set.",
+            "price": "From $299 · $199",
+            "subtitle": "Chain · Bracelet · Pendant",
+            "cta_label": "Shop the set",
+            "link": "/collections/sets"
+          }
+        }
+      },
+      "block_order": [
+        "p1"
+      ]
+    },
+    "guide": {
+      "type": "midas-link-list",
+      "settings": {
+        "color_mode": "light",
+        "eyebrow": "BUYING GUIDE",
+        "heading": "When in doubt, start with the Classic — 8mm."
+      },
+      "blocks": {
+        "l1": {
+          "type": "link",
+          "settings": {
+            "label": "WEAR & CARE",
+            "title": "Can you wear it in the shower?",
+            "description": "Most men never take it off. Here's what that looks like.",
+            "link": "/pages/wear-and-care"
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "label": "SIZE GUIDE",
+            "title": "8mm vs 12mm — which width?",
+            "description": "Length, width, bracelet sizing. Everything in one guide.",
+            "link": "/pages/size-guide"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2"
+      ]
+    },
+    "contact": {
+      "type": "midas-contact-cta",
+      "settings": {
+        "color_mode": "dark",
+        "eyebrow": "TALK TO A PERSON",
+        "heading": "Chat with our team",
+        "link": "/pages/contact",
+        "body": "A question about your piece, a size, or anything on your mind? We usually reply within a day."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main",
+    "promo",
+    "guide",
+    "contact"
+  ]
+}

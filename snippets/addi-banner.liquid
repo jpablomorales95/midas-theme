@@ -1,0 +1,207 @@
+{% comment %}
+  ============================================
+  MIDAS — Banner de cuotas Addi
+  Snippet: snippets/addi-banner.liquid
+
+  Ya está incluido en sections/drift-product-stack.liquid, justo
+  después del título del producto. Muestra el precio dividido en
+  cuotas usando el precio de la variante seleccionada.
+  ============================================
+{% endcomment %}
+
+{%- liquid
+  assign cuotas = 6
+  assign precio_base = variant.price | default: product.price
+  assign precio_pesos = precio_base | divided_by: 100
+  assign cuota_valor   = precio_pesos | divided_by: cuotas
+-%}
+
+<div class="addi-banner" data-addi-banner role="button" tabindex="0" onclick="midasAddiCheckout()" style="cursor:pointer;" title="Pagar con Addi en cuotas">
+  <div class="addi-banner__logo-wrap">
+    <svg viewBox="0 0 120 52" fill="none" xmlns="http://www.w3.org/2000/svg" class="addi-banner__svg" aria-label="Addi">
+      <rect width="120" height="52" rx="10" fill="#1A6BFF"/>
+      <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="28" font-weight="800" fill="white">Addi</text>
+    </svg>
+  </div>
+  <div class="addi-banner__text">
+    <span class="addi-banner__label">Llévalo hasta en</span>
+    <span class="addi-banner__cuotas">
+      <strong>{{ cuotas }} cuotas</strong>
+      <span class="addi-banner__valor" data-addi-cuota>
+        de {{ cuota_valor | money_without_trailing_zeros }}
+      </span>
+    </span>
+  </div>
+</div>
+
+<style>
+  .addi-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--drift-surface);
+    border: 1px solid var(--drift-border);
+    border-radius: 0;
+    padding: 10px 14px;
+    margin: 10px 0 4px;
+    max-width: 100%;
+    cursor: pointer;
+    transition: background var(--drift-duration-fast, 0.2s), border-color var(--drift-duration-fast, 0.2s), transform 0.15s;
+    user-select: none;
+  }
+
+  .addi-banner:hover {
+    border-color: var(--drift-text);
+    transform: translateY(-1px);
+  }
+
+  .addi-banner:active {
+    transform: translateY(0);
+  }
+
+  .addi-banner__loading {
+    font-size: 11px;
+    color: var(--drift-text-muted);
+    font-family: var(--drift-font-body);
+    margin-left: auto;
+    animation: addi-banner-blink 0.8s ease-in-out infinite;
+  }
+
+  @keyframes addi-banner-blink {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+  }
+
+  .addi-banner__logo-wrap {
+    flex-shrink: 0;
+  }
+
+  .addi-banner__svg {
+    width: 52px;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+
+  .addi-banner__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .addi-banner__label {
+    font-family: var(--drift-font-body);
+    font-size: 11px;
+    color: var(--drift-text-muted);
+    letter-spacing: 0.3px;
+    line-height: 1;
+  }
+
+  .addi-banner__cuotas {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--drift-font-body);
+    font-size: 14px;
+    color: var(--drift-text);
+    line-height: 1.2;
+  }
+
+  .addi-banner__cuotas strong {
+    font-weight: 700;
+    color: var(--drift-text);
+  }
+
+  .addi-banner__valor {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--drift-text);
+    opacity: 0.75;
+  }
+</style>
+
+<script>
+  (function(){
+    var cuotas = {{ cuotas }};
+
+    function getVariantId(){
+      var form = document.querySelector('[data-pdp-form]');
+      var input = form ? form.querySelector('[data-pdp-variant-id]') : null;
+      return input ? parseInt(input.value) : null;
+    }
+
+    function updateAddi(){
+      var cuotaEl = document.querySelector('[data-addi-cuota]');
+      if(!cuotaEl) return;
+
+      var variantId = getVariantId();
+      if(!variantId) return;
+
+      var scriptEl = document.getElementById('drift-pdp-variants');
+      if(!scriptEl) return;
+
+      try {
+        var variants = JSON.parse(scriptEl.textContent);
+        var variant = variants.find(function(v){ return v.id === variantId; });
+        if(!variant) return;
+
+        var precio = variant.price / 100;
+        var cuota = Math.ceil(precio / cuotas);
+        var formatted = '$' + Math.round(cuota).toLocaleString();
+        cuotaEl.textContent = 'de ' + formatted;
+      } catch(e) {}
+    }
+
+    window.midasAddiCheckout = function(){
+      var banner = document.querySelector('[data-addi-banner]');
+      var variantId = getVariantId();
+
+      if(!variantId){
+        var selectBtn = document.querySelector('[data-pdp-select-options]');
+        if(selectBtn) selectBtn.click();
+        return;
+      }
+
+      if(banner){
+        var existing = banner.querySelector('.addi-banner__loading');
+        if(!existing){
+          var loader = document.createElement('span');
+          loader.className = 'addi-banner__loading';
+          loader.textContent = 'Procesando...';
+          banner.appendChild(loader);
+        }
+        banner.style.pointerEvents = 'none';
+        banner.style.opacity = '0.7';
+      }
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: variantId, quantity: 1 })
+      })
+      .then(function(res){ return res.json(); })
+      .then(function(){
+        window.location.href = '/checkout';
+      })
+      .catch(function(){
+        if(banner){
+          banner.style.pointerEvents = '';
+          banner.style.opacity = '';
+          var loader = banner.querySelector('.addi-banner__loading');
+          if(loader) loader.remove();
+        }
+        window.location.href = '/checkout';
+      });
+    };
+
+    document.addEventListener('drift:variant:change', updateAddi);
+    document.addEventListener('change', function(e){
+      if(e.target && e.target.closest('[data-pdp-form]')){
+        setTimeout(updateAddi, 100);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', updateAddi);
+    setTimeout(updateAddi, 500);
+  })();
+</script>

@@ -1,0 +1,122 @@
+{% comment %}
+  MIDAS — Bloque de garantía con 3 features + link (home / footer de página)
+{% endcomment %}
+
+<section id="MidasGuarantee-{{ section.id }}" class="midas-guarantee {% if section.settings.color_mode == 'dark' %}midas-scheme-dark{% elsif section.settings.color_mode == 'light' %}midas-scheme-light{% endif %}">
+  <span class="midas-container midas-guarantee__inner">
+
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="midas-eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="midas-heading" style="font-size: var(--drift-text-2xl);">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="midas-subheading" style="font-size: var(--drift-text-md); margin: 0.35em 0 0;">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.body != blank -%}
+      <p class="midas-body" style="margin-top: var(--drift-space-2); max-width: 42ch;">{{ section.settings.body }}</p>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <span class="midas-guarantee__features">
+        {%- for block in section.blocks -%}
+          <span class="midas-guarantee__feature" {{ block.shopify_attributes }}>
+            <span class="midas-guarantee__feature-title">{{ block.settings.title }}</span>
+            <span class="midas-guarantee__feature-sub">{{ block.settings.subtitle }}</span>
+          </span>
+        {%- endfor -%}
+      </span>
+    {%- endif -%}
+
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ section.settings.link_url | default: '#' }}" class="midas-link-arrow" style="margin-top: var(--drift-space-3); display: inline-flex;">{{ section.settings.link_label }} &rarr;</a>
+    {%- endif -%}
+
+  </span>
+</section>
+
+<style>
+  .midas-guarantee__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--drift-space-4);
+    margin-top: var(--drift-space-3);
+    padding-top: var(--drift-space-3);
+    border-top: 1px solid var(--drift-border);
+  }
+
+  .midas-guarantee__feature {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .midas-guarantee__feature-title {
+    font-family: var(--drift-font-heading);
+    font-weight: 600;
+    font-size: var(--drift-text-base);
+    color: var(--drift-text);
+  }
+
+  .midas-guarantee__feature-sub {
+    font-size: 0.62rem;
+    letter-spacing: var(--drift-tracking-caps);
+    text-transform: uppercase;
+    color: var(--drift-text-muted);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "MIDAS Guarantee",
+  "tag": "section",
+  "class": "drift-section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Fondo",
+      "options": [
+        { "value": "inherit", "label": "Heredar del tema" },
+        { "value": "light", "label": "Forzar claro" },
+        { "value": "dark", "label": "Forzar oscuro" }
+      ],
+      "default": "light"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "OUR GUARANTEE" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Keep the piece." },
+    { "type": "text", "id": "subheading", "label": "Subtítulo (itálica)", "default": "Get your money back." },
+    { "type": "textarea", "id": "body", "label": "Texto", "default": "Wear it for a month or ten years. Not for you? We refund every dollar. You keep the piece. No return required." },
+    { "type": "text", "id": "link_label", "label": "Texto del enlace", "default": "Our guarantee" },
+    { "type": "url", "id": "link_url", "label": "Enlace" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "No time limit" },
+        { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "On returns" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MIDAS Guarantee",
+      "blocks": [
+        { "type": "feature", "settings": { "title": "No time limit", "subtitle": "On returns" } },
+        { "type": "feature", "settings": { "title": "No return", "subtitle": "Required" } },
+        { "type": "feature", "settings": { "title": "No fine print", "subtitle": "Ever" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,128 @@
+{% comment %}
+  MIDAS — Accordion nativo (details/summary), sin JS.
+  Uso: specs / envío / garantía en PDP, o cualquier FAQ corta.
+{% endcomment %}
+
+<section id="MidasAccordion-{{ section.id }}" class="midas-accordion {% if section.settings.color_mode == 'dark' %}midas-scheme-dark{% elsif section.settings.color_mode == 'light' %}midas-scheme-light{% endif %}">
+  <span class="midas-container midas-accordion__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="midas-heading" style="font-size: var(--drift-text-lg); margin-bottom: var(--drift-space-2);">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      <details class="midas-accordion__item" {{ block.shopify_attributes }}>
+        <summary class="midas-accordion__summary">
+          <span>{{ block.settings.title }}</span>
+          <span class="midas-accordion__icon" aria-hidden="true">
+            <span class="midas-accordion__icon-plus">+</span>
+            <span class="midas-accordion__icon-minus">&minus;</span>
+          </span>
+        </summary>
+        <span class="midas-accordion__content rte">{{ block.settings.content }}</span>
+      </details>
+    {%- endfor -%}
+  </span>
+</section>
+
+<style>
+  .midas-accordion__item {
+    border-bottom: 1px solid var(--drift-border);
+  }
+
+  .midas-accordion__item:first-of-type {
+    border-top: 1px solid var(--drift-border);
+  }
+
+  .midas-accordion__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--drift-space-2);
+    padding: var(--drift-space-2) 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--drift-font-heading);
+    font-weight: 600;
+    font-size: var(--drift-text-sm);
+    letter-spacing: var(--drift-tracking-caps);
+    text-transform: uppercase;
+    color: var(--drift-text);
+  }
+
+  .midas-accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .midas-accordion__icon {
+    position: relative;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+  }
+
+  .midas-accordion__icon-minus {
+    display: none;
+  }
+
+  details[open] .midas-accordion__icon-plus {
+    display: none;
+  }
+
+  details[open] .midas-accordion__icon-minus {
+    display: inline;
+  }
+
+  .midas-accordion__content {
+    display: block;
+    padding: 0 0 var(--drift-space-2);
+    font-size: var(--drift-text-sm);
+    color: var(--drift-text-muted);
+    line-height: 1.6;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "MIDAS Accordion",
+  "tag": "section",
+  "class": "drift-section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Fondo",
+      "options": [
+        { "value": "inherit", "label": "Heredar del tema" },
+        { "value": "light", "label": "Forzar claro" },
+        { "value": "dark", "label": "Forzar oscuro" }
+      ],
+      "default": "light"
+    },
+    { "type": "text", "id": "heading", "label": "Título (opcional)" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "The spec" },
+        { "type": "richtext", "id": "content", "label": "Contenido", "default": "<p>Describe el detalle aquí.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MIDAS Accordion",
+      "blocks": [
+        { "type": "item", "settings": { "title": "The spec" } },
+        { "type": "item", "settings": { "title": "Free shipping" } },
+        { "type": "item", "settings": { "title": "Returns & guarantee" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

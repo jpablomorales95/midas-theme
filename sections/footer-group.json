@@ -1,0 +1,72 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "drift_loading_J3HcHE": {
+      "type": "drift-loading",
+      "name": "DRIFT Loading Screen",
+      "settings": {
+        "enable_loading": false,
+        "content_style": "logo_bar",
+        "logo_height": 60,
+        "tagline": "Dropping soon",
+        "frequency": "always",
+        "cookie_days": 7,
+        "min_duration": 2,
+        "exit_animation": "scale_fade"
+      }
+    },
+    "drift_email_popup_zLma6w": {
+      "type": "drift-email-popup",
+      "name": "Email Popup",
+      "settings": {
+        "enable_popup": false,
+        "popup_delay": 10,
+        "cookie_days": 7,
+        "popup_logo": "",
+        "popup_logo_height": 50,
+        "heading": "Join the list",
+        "subtext": "Be the first to know about new drops, restocks, and offers.",
+        "button_text": "Subscribe",
+        "success_heading": "You're in",
+        "success_message": "Thanks for subscribing. Check your inbox.",
+        "enable_discount": false,
+        "discount_code": "",
+        "discount_label": "Your code"
+      }
+    },
+    "drift-footer": {
+      "type": "drift-footer",
+      "settings": {},
+      "blocks": {
+        "col-shop": {
+          "type": "menu_column",
+          "settings": { "heading": "Shop", "menu": "footer-shop" }
+        },
+        "col-help": {
+          "type": "menu_column",
+          "settings": { "heading": "Help", "menu": "footer-help" }
+        },
+        "col-company": {
+          "type": "menu_column",
+          "settings": { "heading": "Company", "menu": "footer-company" }
+        },
+        "col-legal": {
+          "type": "menu_column",
+          "settings": { "heading": "Legal", "menu": "footer-legal" }
+        },
+        "guide": {
+          "type": "guide",
+          "settings": {
+            "eyebrow": "READ",
+            "title": "The Standard",
+            "description": "Guides for sizing, wearing, and gifting.",
+            "link": "/blogs/the-standard"
+          }
+        }
+      },
+      "block_order": ["col-shop", "col-help", "col-company", "col-legal", "guide"]
+    }
+  },
+  "order": ["drift_loading_J3HcHE", "drift_email_popup_zLma6w", "drift-footer"]
+}

@@ -1,0 +1,260 @@
+{
+  "sections": {
+    "main": {
+      "type": "drift-product-stack",
+      "settings": {
+        "media_nav_style": "thumbnails",
+        "media_ratio": "1-1",
+        "video_playback": "autoplay",
+        "desktop_layout": "bottom",
+        "media_zoom": "magnifier",
+        "low_stock_enabled": true,
+        "low_stock_threshold": 5
+      }
+    },
+    "comparison": {
+      "type": "midas-comparison",
+      "settings": {
+        "color_mode": "light",
+        "eyebrow": "SOLID GOLD VS MIDAS",
+        "heading": "How many days a year will you actually keep it on?",
+        "left_label": "SOLID GOLD",
+        "left_headline": "Comes off",
+        "left_value": "from $1,500",
+        "left_sub": "Protected",
+        "right_label": "MIDAS",
+        "right_headline": "352",
+        "right_value": "$129",
+        "right_sub": "Worn everywhere",
+        "footnote": "Solid gold wins on resale. This one never leaves your neck."
+      }
+    },
+    "in_hand": {
+      "type": "drift-image-text",
+      "settings": {
+        "color_mode": "dark",
+        "layout": "image_left",
+        "heading": "Real weight. Real presence.",
+        "body": "<p><em>What men buy solid gold for.</em></p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "craft": {
+      "type": "drift-image-text",
+      "settings": {
+        "color_mode": "light",
+        "layout": "image_right",
+        "heading": "",
+        "body": "<p><em>Measured with calipers, checked by hand, boxed before it ships.</em></p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "accordion": {
+      "type": "midas-accordion",
+      "settings": {
+        "color_mode": "light"
+      },
+      "blocks": {
+        "a1": {
+          "type": "item",
+          "settings": {
+            "title": "The spec",
+            "content": "<p>316L stainless steel core, 18k gold PVD plating, lobster clasp. 100% water, sweat, and heat-proof.</p>"
+          }
+        },
+        "a2": {
+          "type": "item",
+          "settings": {
+            "title": "Free shipping",
+            "content": "<p>Free tracked shipping on every order. Arrives in 3–7 business days.</p>"
+          }
+        },
+        "a3": {
+          "type": "item",
+          "settings": {
+            "title": "Returns & guarantee",
+            "content": "<p>Not for you? Full refund, no return required. See our guarantee page for details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ]
+    },
+    "stats": {
+      "type": "midas-stat-bar",
+      "settings": {
+        "color_mode": "dark"
+      },
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "number": "12,000+",
+            "label": "Still wearing"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "number": "3.8 yrs",
+            "label": "Longest worn"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2"
+      ]
+    },
+    "marquee": {
+      "type": "midas-marquee",
+      "settings": {
+        "color_mode": "dark",
+        "marquee_speed": 40
+      },
+      "blocks": {
+        "m1": {
+          "type": "item",
+          "settings": {
+            "text": "Marcus T. · 2.4 yrs still on"
+          }
+        },
+        "m2": {
+          "type": "item",
+          "settings": {
+            "text": "Diego R. · 1.6 yrs still on"
+          }
+        },
+        "m3": {
+          "type": "item",
+          "settings": {
+            "text": "Andre K. · 3.1 yrs still on"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    "ugc": {
+      "type": "drift-gallery",
+      "settings": {
+        "color_mode": "dark",
+        "heading": "",
+        "layout": "grid",
+        "image_ratio": "1-1",
+        "columns_mobile": 2,
+        "columns_desktop": 2,
+        "gap": 8
+      },
+      "blocks": {
+        "u1": {
+          "type": "image",
+          "settings": {
+            "caption": "“Built like a tank. This is the standard.” — Marcus T."
+          }
+        },
+        "u2": {
+          "type": "image",
+          "settings": {
+            "caption": "Diego R. · Miami, FL · 2.5 yrs on"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2"
+      ]
+    },
+    "reviews": {
+      "type": "midas-reviews",
+      "settings": {
+        "color_mode": "light",
+        "eyebrow": "WHAT THEY SAY",
+        "reviews_label": "reviews",
+        "visible_count": 3
+      },
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "tag": "ALWAYS ON",
+            "quote": "I love this piece. Totally worth it — I never take it off. I get compliments all the time.",
+            "name": "Charlie W.",
+            "location": "Kennesaw, GA · Cuban Chain 12mm",
+            "verified": true
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "tag": "ON 2 YRS",
+            "quote": "The weight and the quality are unmatched. I'd definitely recommend it.",
+            "name": "Eric J.",
+            "location": "Cuban Chain Gold 12mm",
+            "verified": true
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "rating": 4,
+            "tag": "HEAVY & SOLID",
+            "quote": "Nice heavy chain, the clasp hasn't come loose or tarnished.",
+            "name": "Kristopher P.",
+            "location": "London, Canada · Cuban Chain Gold 12mm",
+            "verified": true
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "tag": "DAILY WEAR",
+            "quote": "Shower, gym, sleep — never took it off once. Still looks brand new.",
+            "name": "Andre K.",
+            "location": "Houston, TX · Cuban Bracelet 8mm",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "contact": {
+      "type": "midas-contact-cta",
+      "settings": {
+        "color_mode": "dark",
+        "eyebrow": "TALK TO A PERSON",
+        "heading": "Chat with our team",
+        "link": "/pages/contact",
+        "body": "A question about your piece, a size, or anything on your mind? We usually reply within a day."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "comparison",
+    "in_hand",
+    "craft",
+    "accordion",
+    "stats",
+    "marquee",
+    "ugc",
+    "reviews",
+    "contact"
+  ]
+}

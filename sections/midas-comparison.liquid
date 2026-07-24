@@ -1,0 +1,126 @@
+{% comment %}
+  MIDAS — Comparativa de 2 columnas (ej. "Solid gold vs MIDAS") — pensada para PDP
+{% endcomment %}
+
+<section id="MidasComparison-{{ section.id }}" class="midas-comparison {% if section.settings.color_mode == 'dark' %}midas-scheme-dark{% elsif section.settings.color_mode == 'light' %}midas-scheme-light{% endif %}">
+  <span class="midas-container">
+
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="midas-eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="midas-heading" style="font-size: var(--drift-text-xl); max-width: 24ch;">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <span class="midas-comparison__table">
+      <span class="midas-comparison__col">
+        <span class="midas-comparison__col-label">{{ section.settings.left_label }}</span>
+        <span class="midas-comparison__col-headline">{{ section.settings.left_headline }}</span>
+        <span class="midas-comparison__col-value">{{ section.settings.left_value }}</span>
+        <span class="midas-comparison__col-sub">{{ section.settings.left_sub }}</span>
+      </span>
+      <span class="midas-comparison__col midas-comparison__col--highlight">
+        <span class="midas-comparison__col-label">{{ section.settings.right_label }}</span>
+        <span class="midas-comparison__col-headline">{{ section.settings.right_headline }}</span>
+        <span class="midas-comparison__col-value">{{ section.settings.right_value }}</span>
+        <span class="midas-comparison__col-sub">{{ section.settings.right_sub }}</span>
+      </span>
+    </span>
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="midas-body" style="margin-top: var(--drift-space-3); font-size: var(--drift-text-sm);">{{ section.settings.footnote }}</p>
+    {%- endif -%}
+
+  </span>
+</section>
+
+<style>
+  .midas-comparison__table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: var(--drift-space-3);
+    background: var(--drift-border);
+    border: 1px solid var(--drift-border);
+  }
+
+  .midas-comparison__col {
+    background: var(--drift-bg);
+    padding: var(--drift-space-3) var(--drift-space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .midas-comparison__col--highlight {
+    background: var(--drift-btn-primary-bg);
+    color: var(--drift-btn-primary-text);
+  }
+
+  .midas-comparison__col-label {
+    font-size: 0.62rem;
+    letter-spacing: var(--drift-tracking-caps);
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .midas-comparison__col-headline {
+    font-family: var(--drift-font-heading);
+    font-size: var(--drift-text-lg);
+    font-weight: 700;
+    margin: var(--drift-space-2) 0;
+  }
+
+  .midas-comparison__col-value {
+    font-family: var(--drift-font-heading);
+    font-weight: 600;
+    font-size: var(--drift-text-base);
+  }
+
+  .midas-comparison__col-sub {
+    font-size: var(--drift-text-xs);
+    opacity: 0.65;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "MIDAS Comparison",
+  "tag": "section",
+  "class": "drift-section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Fondo",
+      "options": [
+        { "value": "inherit", "label": "Heredar del tema" },
+        { "value": "light", "label": "Forzar claro" },
+        { "value": "dark", "label": "Forzar oscuro" }
+      ],
+      "default": "light"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SOLID GOLD VS MIDAS" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "How many days a year will you actually keep it on?" },
+    { "type": "header", "content": "Columna izquierda" },
+    { "type": "text", "id": "left_label", "label": "Etiqueta", "default": "SOLID GOLD" },
+    { "type": "text", "id": "left_headline", "label": "Titular", "default": "Comes off" },
+    { "type": "text", "id": "left_value", "label": "Valor", "default": "from $1,500" },
+    { "type": "text", "id": "left_sub", "label": "Nota", "default": "Protected" },
+    { "type": "header", "content": "Columna derecha (destacada)" },
+    { "type": "text", "id": "right_label", "label": "Etiqueta", "default": "MIDAS" },
+    { "type": "text", "id": "right_headline", "label": "Titular", "default": "352" },
+    { "type": "text", "id": "right_value", "label": "Valor", "default": "$129" },
+    { "type": "text", "id": "right_sub", "label": "Nota", "default": "Worn everywhere" },
+    { "type": "textarea", "id": "footnote", "label": "Nota final", "default": "Solid gold wins on resale. This one never leaves your neck." }
+  ],
+  "presets": [
+    { "name": "MIDAS Comparison" }
+  ]
+}
+{% endschema %}
