@@ -5,6 +5,57 @@
    rectas, franjas negras/blancas alternadas, tipografía editorial).
    ============================================ */
 
+/* 0. PDP: Drift diseña la ficha de producto como una "app card" de
+      viewport completo (position: fixed; inset: 0) — la galería y el
+      panel de precio/variantes/ATC quedan pegados a la pantalla para
+      siempre, sin importar el scroll. Eso funciona si el PDP es la
+      página entera, pero MIDAS agrega secciones largas después
+      (comparativa, accordion, stats, reseñas...) que necesitan vivir
+      en el flujo normal del documento. Se convierte el hero de
+      producto en una sección de 100dvh normal: mismo aspecto visual,
+      pero ahora con altura real, así el contenido de abajo no queda
+      tapado por la galería/panel flotantes.
+      Los paneles flotantes (back, thumbs, panel de compra) pasan de
+      position:fixed (relativo al viewport) a position:absolute
+      (relativo a .drift-pdp, que ahora sí tiene tamaño y posición
+      propios) — visualmente quedan igual dentro del hero, pero
+      desaparecen del scroll junto con él en vez de perseguir al
+      usuario por el resto de la página. */
+.drift-pdp {
+  position: relative !important;
+  height: 100dvh !important;
+  inset: auto !important;
+  z-index: auto !important;
+}
+
+.drift-pdp__back,
+.drift-pdp__thumbs,
+.drift-pdp__panel {
+  position: absolute !important;
+}
+
+/* Mismo problema en la página de colección: .drift-collection también
+   es un "app card" de viewport completo (position: fixed; inset: 0),
+   y su vista de grid (.drift-collection__grid-wrap, compartida con el
+   feed de productos del home) se posiciona absolute/inset:0 esperando
+   ese contenedor fijo. Se convierten ambos en bloques normales de
+   flujo — así la grid de productos ocupa su alto real y las secciones
+   de MIDAS que van después (banner promo, guía de compra, contacto)
+   aparecen debajo en vez de quedar tapadas. */
+.drift-collection {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  z-index: auto !important;
+}
+
+.drift-collection__grid-wrap {
+  position: static !important;
+  inset: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
 /* 1. Esquinas rectas en vez del look "pill" redondeado de Drift.
       --drift-radius-full se deja intacto: sigue usándose para
       elementos que sí deben ser círculos (bubble del carrito,
